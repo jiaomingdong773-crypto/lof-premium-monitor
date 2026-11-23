@@ -237,19 +237,20 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      overflow-x: auto;
+      overflow-x: hidden;
       width: 100%;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 12px;
       font-variant-numeric: tabular-nums;
+      table-layout: fixed;
     }
     thead th {
       text-align: right;
-      padding: 12px 12px;
-      font-size: 12px;
+      padding: 9px 6px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--muted);
       border-bottom: 1px solid var(--border);
@@ -259,7 +260,6 @@
       white-space: nowrap;
     }
     thead th:first-child, tbody td:first-child { text-align: left; }
-    thead th:nth-child(2), tbody td:nth-child(2) { text-align: left; }
     thead th:hover { color: var(--text); }
     thead th.sorted { color: #93c5fd; }
 
@@ -270,21 +270,27 @@
     }
     tbody tr:last-child { border-bottom: none; }
     tbody tr:hover { background: var(--surface-2); }
-    tbody td { padding: 11px 12px; white-space: nowrap; }
+    tbody td {
+      padding: 8px 6px;
+      vertical-align: middle;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
     /* Mobile Card List (hidden on wide desktop) */
     .mobile-list {
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 7px;
       width: 100%;
       max-width: 100%;
     }
     .m-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 12px;
+      border-radius: 10px;
+      padding: 9px 10px;
       cursor: pointer;
       transition: background 0.12s;
       font-variant-numeric: tabular-nums;
@@ -295,53 +301,61 @@
     .m-card:active { background: var(--surface-2); }
     .m-card-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 7px;
     }
     .m-card-title { min-width: 0; flex: 1; }
     .m-card-name-row {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .m-card-sub-row {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 5px;
+      margin-top: 2px;
+      font-size: 11px;
     }
     .m-card-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
+      gap: 4px;
       background: rgba(15, 23, 42, 0.7);
       border: 1px solid rgba(31, 41, 55, 0.8);
-      border-radius: 8px;
-      padding: 8px 8px;
-      margin-bottom: 9px;
+      border-radius: 7px;
+      padding: 6px 7px;
+      margin-bottom: 7px;
     }
     .m-card-grid > div { min-width: 0; overflow: hidden; }
-    .m-metric-k { font-size: 11px; color: var(--muted); }
-    .m-metric-v { font-size: 13px; font-weight: 600; margin-top: 1px; }
-    .m-metric-s { font-size: 11px; margin-top: 1px; }
+    .m-metric-k { font-size: 10px; color: var(--muted); }
+    .m-metric-v { font-size: 12px; font-weight: 600; margin-top: 1px; }
+    .m-metric-s { font-size: 10px; margin-top: 1px; }
     .m-card-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 6px;
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
     }
 
-    .fund-code { font-weight: 700; color: #93c5fd; font-size: 13px; }
-    .fund-name { font-weight: 600; color: var(--text); font-size: 14px; }
+    .fund-code { font-weight: 600; color: #93c5fd; font-size: 11px; }
+    .fund-name { font-weight: 600; color: var(--text); font-size: 13px; }
     .fund-cat {
       display: inline-block;
       font-size: 10px;
-      padding: 1px 6px;
-      border-radius: 4px;
+      padding: 0 5px;
+      border-radius: 3px;
       background: #1f2937;
       color: #cbd5e1;
     }
-    .fund-bench { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .fund-bench { font-size: 10px; color: var(--muted); margin-top: 1px; }
 
     .num-up { color: var(--up); }
     .num-down { color: var(--down); }
@@ -349,12 +363,12 @@
 
     .prem-badge {
       display: inline-block;
-      min-width: 68px;
+      min-width: 58px;
       text-align: center;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      border-radius: 5px;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       flex-shrink: 0;
     }
     .prem-hot { background: var(--up-bg); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
@@ -599,24 +613,21 @@
       </div>
     </div>
 
-    <!-- Desktop Table -->
+    <!-- Desktop Table (6 compact stacked columns) -->
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th data-sort="code">代码</th>
-            <th data-sort="name">基金名称 / 估值参考标的</th>
-            <th data-sort="price">场内现价</th>
-            <th data-sort="change_pct">场内涨幅</th>
-            <th data-sort="nav">官方净值 (基准日)</th>
-            <th data-sort="est_nav">实时估算净值</th>
-            <th data-sort="premium_pct" class="sorted">实时溢价率 ↓</th>
-            <th data-sort="turnover_wan">成交额(万)</th>
-            <th data-sort="purchase_limit">申购状态 / 限额</th>
+            <th data-sort="name" style="width:24%;">基金名称 / 代码</th>
+            <th data-sort="price" style="width:14%;">现价 / 涨幅</th>
+            <th data-sort="est_nav" style="width:13%;">实时估值</th>
+            <th data-sort="nav" style="width:14%;">官方净值</th>
+            <th data-sort="premium_pct" class="sorted" style="width:14%;">实时溢价 ↓</th>
+            <th data-sort="purchase_limit" style="width:21%;">申购限额 / 成交</th>
           </tr>
         </thead>
         <tbody id="tableBody">
-          <tr><td colspan="9" class="loading-state">正在并发拉取 50 只 LOF 实时行情、官方净值、美股标的与期货数据，请稍候...</td></tr>
+          <tr><td colspan="6" class="loading-state">正在并发拉取 50 只 LOF 实时数据，请稍候...</td></tr>
         </tbody>
       </table>
     </div>
@@ -628,7 +639,7 @@
 
     <div class="footer-note">
       * 估值说明：美股与商品 QDII-LOF 自动对齐官方净值基准日，叠加昨夜标的收盘、盘中期货及离岸人民币 (USD/CNH) 汇率推算；A 股 LOF 采用天天基金盘中估值。点击任意基金可查看完整计算明细。<br />
-      * 免责声明：本工具仅用于公开行情整理与研究参考，不构成任何投资建议。（v2.1 微信适配版）
+      * 免责声明：本工具仅用于公开行情整理与研究参考，不构成任何投资建议。（v2.2 紧凑防溢出版）
     </div>
   </div>
 
@@ -741,57 +752,59 @@
       const mobileList = document.getElementById("mobileList");
 
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="loading-state">当前筛选条件下没有匹配的 LOF 基金</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="loading-state">当前筛选条件下没有匹配的 LOF 基金</td></tr>`;
         mobileList.innerHTML = `<div class="m-card loading-state">当前筛选条件下没有匹配的 LOF 基金</div>`;
         return;
       }
 
-      // Desktop table rows
+      // Desktop table rows (6 stacked compact columns)
       tbody.innerHTML = list.map(item => {
         const { pCls, chgCls, stCls } = getBadgeClasses(item);
         return `
           <tr onclick="openModal('${item.code}')">
-            <td><span class="fund-code">${item.code}</span></td>
             <td>
-              <div>
-                <span class="fund-name">${item.name}</span>
+              <div class="fund-name" style="overflow:hidden;text-overflow:ellipsis;">${item.name}</div>
+              <div class="m-card-sub-row">
+                <span class="fund-code">${item.code}</span>
                 <span class="fund-cat">${item.category}</span>
               </div>
-              <div class="fund-bench">${item.bench_name}</div>
             </td>
-            <td>${fmtNum(item.price, 3)}</td>
-            <td class="${chgCls}">${fmtPct(item.change_pct)}</td>
             <td>
-              <div>${fmtNum(item.nav, 4)}</div>
-              <div class="fund-bench">${item.nav_date || "--"}</div>
+              <div>${fmtNum(item.price, 3)}</div>
+              <div class="fund-bench ${chgCls}">${fmtPct(item.change_pct)}</div>
             </td>
             <td style="font-weight:600">${fmtNum(item.est_nav, 4)}</td>
+            <td>
+              <div>${fmtNum(item.nav, 4)}</div>
+              <div class="fund-bench">${shortDate(item.nav_date)}</div>
+            </td>
             <td><span class="prem-badge ${pCls}">${fmtPct(item.premium_pct)}</span></td>
-            <td>${item.turnover_wan !== null ? fmtNum(item.turnover_wan, 1) : "--"}</td>
-            <td><span class="status-pill ${stCls}">${item.purchase_limit || item.purchase_status}</span></td>
+            <td>
+              <div><span class="status-pill ${stCls}">${item.purchase_limit || item.purchase_status}</span></div>
+              <div class="fund-bench">成交 ${item.turnover_wan !== null ? fmtNum(item.turnover_wan, 0) + "万" : "--"}</div>
+            </td>
           </tr>
         `;
       }).join("");
 
-      // Mobile cards
+      // Mobile cards (stacked name over code, compact fonts & spacing)
       mobileList.innerHTML = list.map(item => {
         const { pCls, chgCls, stCls } = getBadgeClasses(item);
         return `
           <div class="m-card" onclick="openModal('${item.code}')">
             <div class="m-card-top">
               <div class="m-card-title">
-                <div class="m-card-name-row">
-                  <span class="fund-name">${item.name}</span>
+                <div class="m-card-name-row">${item.name}</div>
+                <div class="m-card-sub-row">
                   <span class="fund-code">${item.code}</span>
                   <span class="fund-cat">${item.category}</span>
                 </div>
-                <div class="fund-bench">${item.bench_name}</div>
               </div>
               <span class="prem-badge ${pCls}">${fmtPct(item.premium_pct)}</span>
             </div>
             <div class="m-card-grid">
               <div>
-                <div class="m-metric-k">场内现价</div>
+                <div class="m-metric-k">现价</div>
                 <div class="m-metric-v">${fmtNum(item.price, 3)}</div>
                 <div class="m-metric-s ${chgCls}">${fmtPct(item.change_pct)}</div>
               </div>
@@ -807,8 +820,8 @@
               </div>
             </div>
             <div class="m-card-bottom">
-              <span class="status-pill ${stCls}">${item.purchase_limit || item.purchase_status}</span>
-              <span>成交 ${item.turnover_wan !== null ? fmtNum(item.turnover_wan, 0) + "万" : "--"} · 明细 ›</span>
+              <span class="status-pill ${stCls}" style="max-width:65%;">${item.purchase_limit || item.purchase_status}</span>
+              <span style="white-space:nowrap;">${item.turnover_wan !== null ? fmtNum(item.turnover_wan, 0) + "万" : "--"} · 明细›</span>
             </div>
           </div>
         `;
@@ -865,7 +878,7 @@
         renderList();
       } catch (err) {
         const msg = `拉取行情失败：${err.message}，请点右上角“刷新”重试。`;
-        document.getElementById("tableBody").innerHTML = `<tr><td colspan="9" class="loading-state">${msg}</td></tr>`;
+        document.getElementById("tableBody").innerHTML = `<tr><td colspan="6" class="loading-state">${msg}</td></tr>`;
         document.getElementById("mobileList").innerHTML = `<div class="m-card loading-state">${msg}</div>`;
       } finally {
         btn.disabled = false;
