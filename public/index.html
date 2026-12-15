@@ -486,7 +486,7 @@
     <div class="header">
       <div class="title-wrap">
         <h1><span class="live-dot"></span>LOF 基金实时溢价看板</h1>
-        <div class="subtitle">50 只热门美股/原油/黄金/海外/A股 LOF · 昨夜标的 + 盘中期货 + 汇率实时估值</div>
+        <div class="subtitle">50 只热门美股/原油/黄金/海外/A股 LOF · 多日净值连乘 + 盘中期货 + 跟踪指数实时估值</div>
       </div>
       <div class="header-actions">
         <span class="meta-time" id="updatedAt">加载中...</span>
@@ -575,8 +575,8 @@
     </div>
 
     <div class="footer-note">
-      * 估值说明：美股与商品 QDII-LOF 自动对齐官方净值基准日，叠加昨夜标的收盘、盘中期货及离岸人民币 (USD/CNH) 汇率推算；A 股 LOF 采用天天基金盘中估值。点击任意一行可查看完整申购限额与计算公式。<br />
-      * 免责声明：本工具仅用于公开行情整理与研究参考，不构成任何投资建议。（v2.3 极简4列版）
+      * 估值说明：美股与商品 QDII-LOF 自动对齐官方净值基准日（含 T-2 / 休市 T-3 跨日连乘），叠加亚盘期货及多日汇率变动；港股 T-1 基金采用央行港币中间价，人民币计价跨境指数（930792 / H11136）与国投白银（上期所沪银结算价）不重复算汇率；A 股 LOF 采用对应跟踪指数盘中实时涨跌幅推算。点击任意一行可查看完整申购限额与计算明细。<br />
+      * 免责声明：本工具仅用于公开行情整理与研究参考，不构成任何投资建议。（v2.4 高精度多日复利版）
     </div>
   </div>
 
@@ -745,17 +745,17 @@
 
       const b = item.breakdown || {};
       let lines = [];
-      if (item.type === "a_share") {
+      if (item.type === "a_share" || item.type === "cn_commodity") {
         lines.push(`<b>最新官方净值</b>：${fmtNum(b.base_nav, 4)}（净值日：${b.nav_date || "--"}）`);
         lines.push(`<b>盘中估算涨跌</b>：${fmtPct(b.intraday_est_pct)}`);
         lines.push(`<b>说明</b>：${b.note || ""}`);
       } else {
         lines.push(`<b>官方基准净值</b>：${fmtNum(b.base_nav, 4)}（净值日：${b.nav_date || "--"}）`);
         lines.push(`<b>估算仓位系数</b>：${b.position ? (b.position * 100).toFixed(0) + "%" : "--"}`);
-        lines.push(`<b>标的补涨 (${b.benchmark || "--"})</b>：${fmtPct(b.benchmark_ret_pct)}（${b.benchmark_note || "--"}）`);
+        lines.push(`<b>标的区间累计 (${b.benchmark || "--"})</b>：${fmtPct(b.benchmark_ret_pct)}（${b.benchmark_note || "--"}）`);
         lines.push(`<b>盘中期货 (${b.futures || "无"})</b>：${fmtPct(b.futures_ret_pct)}（${b.futures_note || "--"}）`);
-        lines.push(`<b>离岸汇率变化</b>：${fmtPct(b.fx_ret_pct)}（${b.fx_note || "--"}）`);
-        lines.push(`<b>估算公式</b>：官方净值 × (1 + 标的补涨 × 仓位) × (1 + 期货 × 仓位) × (1 + 汇率变化)`);
+        lines.push(`<b>汇率区间变动</b>：${fmtPct(b.fx_ret_pct)}（${b.fx_note || "--"}）`);
+        lines.push(`<b>估算公式</b>：官方净值 × [1 + 仓位 × ((1 + 标的累计) × (1 + 期货×Beta) × (1 + 汇率) - 1)]`);
       }
       document.getElementById("modalFormula").innerHTML = lines.join("<br />");
       document.getElementById("modalBackdrop").classList.add("open");
