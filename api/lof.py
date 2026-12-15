@@ -242,8 +242,30 @@ FUNDS: list[dict[str, Any]] = [
         "category": "港股/海外QDII", "type": "qdii_hk", "bench_name": "中证香港银行 (930792·人民币)",
         "legs": [("csi:930792", 0.95, "NONE", None, 0.0)],
     },
+    {
+        "code": "164705", "name": "汇添富恒生LOF", "full_name": "汇添富恒生指数(QDII-LOF)A",
+        "category": "港股/海外QDII", "type": "qdii_hk", "bench_name": "恒生指数 (HSI + 港币中间价)",
+        "legs": [("hk:HSI", 0.93, "HKDCNYC", None, 0.0)],
+    },
+    {
+        "code": "161831", "name": "银华恒生国企", "full_name": "银华恒生国企指数(QDII-LOF)A",
+        "category": "港股/海外QDII", "type": "qdii_hk", "bench_name": "恒生国企 (HSCEI + 港币中间价)",
+        "legs": [("hk:HSCEI", 0.93, "HKDCNYC", None, 0.0)],
+    },
+    {
+        "code": "501311", "name": "港股通新经济", "full_name": "嘉实港股通新经济指数LOF",
+        "category": "港股/海外QDII", "type": "qdii_hk", "bench_name": "港股通新经济 (H30533参考·人民币)",
+        "legs": [("csi:H30533", 0.93, "NONE", None, 0.0)],
+        "fallback_legs": [("hk:HSTECH", 0.93, "HKDCNYC", None, 0.0)],
+    },
+    {
+        "code": "501305", "name": "港股高股息LOF", "full_name": "汇添富港股通高股息LOF",
+        "category": "港股/海外QDII", "type": "qdii_hk", "bench_name": "港股通高股息 (930914·人民币)",
+        "legs": [("csi:930914", 0.93, "NONE", None, 0.0)],
+        "fallback_legs": [("hk:HSI", 0.93, "HKDCNYC", None, 0.0)],
+    },
 
-    # ===== 5. A 股热门行业/主题 LOF (16只，跟踪指数实时盘中估值) =====
+    # ===== 5. A 股热门行业/债券/定开 LOF (28只，跟踪指数实时盘中估值) =====
     {
         "code": "161725", "name": "白酒基金LOF", "full_name": "招商中证白酒指数LOF",
         "category": "A股热门LOF", "type": "a_share", "bench_name": "中证白酒指数 (399997 实时)",
@@ -333,6 +355,75 @@ FUNDS: list[dict[str, Any]] = [
         "category": "A股热门LOF", "type": "a_share", "bench_name": "中证1000指数 (000852 实时)",
         "legs": [("cn:1.000852", 0.95, "NONE", None, 0.0)],
     },
+    {
+        "code": "161119", "name": "易方达新综债", "full_name": "易方达中债新综指发起式LOF",
+        "category": "A股热门LOF", "type": "a_share", "bench_name": "中债/国债指数参考 (000012 实时)",
+        "legs": [("cn:1.000012", 0.95, "NONE", None, 0.0)],
+    },
+    {
+        "code": "161716", "name": "招商双债LOF", "full_name": "招商双债增强债券LOF",
+        "category": "A股热门LOF", "type": "a_share", "bench_name": "双债参考 (80%国债+20%中证转债)",
+        "legs": [
+            ("cn:1.000012", 0.76, "NONE", None, 0.0),
+            ("cn:1.000832", 0.19, "NONE", None, 0.0),
+        ],
+    },
+    {
+        "code": "160632", "name": "酒LOF", "full_name": "鹏华中证酒指数LOF",
+        "category": "A股热门LOF", "type": "a_share", "bench_name": "中证酒指数 (399987 实时)",
+        "legs": [("cn:0.399987", 0.95, "NONE", None, 0.0)],
+    },
+    {
+        "code": "167301", "name": "保险主题LOF", "full_name": "方正富邦保险主题指数LOF",
+        "category": "A股热门LOF", "type": "a_share", "bench_name": "中证保险主题 (399809 实时)",
+        "legs": [("cn:0.399809", 0.95, "NONE", None, 0.0)],
+    },
+    {
+        "code": "501090", "name": "消费龙头LOF", "full_name": "华宝中证消费龙头LOF",
+        "category": "A股热门LOF", "type": "a_share", "bench_name": "中证消费龙头 (931068 实时)",
+        "legs": [("csi:931068", 0.95, "NONE", None, 0.0)],
+    },
+    {
+        "code": "161032", "name": "煤炭龙头LOF", "full_name": "富国中证煤炭指数LOF",
+        "category": "A股热门LOF", "type": "a_share", "bench_name": "中证煤炭指数 (399998 实时)",
+        "legs": [("cn:0.399998", 0.95, "NONE", None, 0.0)],
+    },
+    {
+        "code": "161031", "name": "工业4.0 LOF", "full_name": "富国中证工业4.0指数LOF",
+        "category": "A股热门LOF", "type": "a_share", "bench_name": "中证工业4.0 (399803 实时)",
+        "legs": [("cn:0.399803", 0.95, "NONE", None, 0.0)],
+    },
+    {
+        "code": "165520", "name": "有色LOF", "full_name": "中信保诚中证800有色LOF",
+        "category": "A股热门LOF", "type": "a_share", "bench_name": "中证有色金属 (000819 实时)",
+        "legs": [("cn:1.000819", 0.95, "NONE", None, 0.0)],
+    },
+    {
+        "code": "160629", "name": "传媒LOF", "full_name": "鹏华中证传媒指数LOF",
+        "category": "A股热门LOF", "type": "a_share", "bench_name": "中证传媒指数 (399971 实时)",
+        "legs": [("cn:0.399971", 0.95, "NONE", None, 0.0)],
+    },
+    {
+        "code": "162412", "name": "医疗基金LOF", "full_name": "华宝中证医疗ETF联接LOF",
+        "category": "A股热门LOF", "type": "a_share", "bench_name": "中证医疗指数 (399989 实时)",
+        "legs": [("cn:0.399989", 0.95, "NONE", None, 0.0)],
+    },
+    {
+        "code": "163417", "name": "兴全合宜LOF", "full_name": "兴全合宜灵活配置混合LOF",
+        "category": "A股热门LOF", "type": "a_share", "bench_name": "主动偏股 (50%沪深300+50%中证500参考)",
+        "legs": [
+            ("cn:1.000300", 0.44, "NONE", None, 0.0),
+            ("cn:1.000905", 0.44, "NONE", None, 0.0),
+        ],
+    },
+    {
+        "code": "501046", "name": "财通福鑫定开", "full_name": "财通多策略福鑫定开混合",
+        "category": "A股热门LOF", "type": "a_share", "bench_name": "定开混合 (50%沪深300+50%中证500参考)",
+        "legs": [
+            ("cn:1.000300", 0.44, "NONE", None, 0.0),
+            ("cn:1.000905", 0.44, "NONE", None, 0.0),
+        ],
+    },
 ]
 
 EM_BATCH_SECIDS = [
@@ -343,11 +434,12 @@ EM_BATCH_SECIDS = [
     # 港股指数
     "100.HSI", "100.HSCEI", "124.HSTECH", "124.HSSI",
     # 中证跨境与行业指数
-    "2.930792", "2.H11136", "2.H30533", "2.931865", "2.930713", "2.930641",
+    "2.930792", "2.H11136", "2.H30533", "2.930914", "2.931068", "2.931865", "2.930713", "2.930641",
     # A 股沪深指数
-    "0.399997", "0.399441", "0.399976", "0.399967", "0.399990",
-    "1.000805", "0.399966", "0.399965", "0.399975", "1.000922",
-    "0.399324", "1.000852", "1.000300", "1.000905",
+    "0.399997", "0.399987", "0.399441", "0.399989", "0.399976", "0.399967", "0.399803",
+    "0.399990", "0.399998", "1.000819", "1.000805", "0.399966", "0.399809",
+    "0.399965", "0.399975", "1.000922", "0.399324", "1.000852", "1.000300", "1.000905",
+    "0.399971", "1.000012", "1.000832",
     # 汇率（离岸 + 央行中间价）
     "133.USDCNH", "120.USDCNYC", "120.HKDCNYC",
 ]
@@ -398,65 +490,69 @@ def _prev_weekday(date_str: str) -> str:
 
 
 def fetch_tencent_quotes(codes: list[str]) -> dict[str, dict[str, Any]]:
-    """批量从腾讯财经拉取 50 只 LOF 场内实时行情（1 次请求）"""
-    symbols = [f"{_market_prefix(c)}{c}" for c in codes]
-    url = "https://qt.gtimg.cn/q=" + ",".join(symbols)
+    """分批从腾讯财经拉取全部 LOF 场内实时行情"""
     result: dict[str, dict[str, Any]] = {}
-    try:
-        text = _http_get(url, timeout=6.0, encoding="gbk")
-        for line in text.strip().split(";"):
-            line = line.strip()
-            if not line or '="' not in line:
-                continue
-            m = re.search(r'v_(?:sh|sz)(\d{6})="([^"]*)"', line)
-            if not m:
-                continue
-            code = m.group(1)
-            parts = m.group(2).split("~")
-            if len(parts) < 38:
-                continue
-            price = _safe_float(parts[3])
-            prev_close = _safe_float(parts[4])
-            if (price is None or price <= 0) and prev_close and prev_close > 0:
-                price = prev_close
-            change_pct = _safe_float(parts[32])
-            turnover_wan = _safe_float(parts[37])
-            result[code] = {
-                "market_name": parts[1],
-                "price": price,
-                "prev_close": prev_close,
-                "change_pct": change_pct,
-                "turnover_wan": turnover_wan,
-                "quote_time": parts[30] if len(parts) > 30 else "",
-            }
-    except Exception as e:
-        print(f"[warn] fetch_tencent_quotes failed: {e}")
+    for i in range(0, len(codes), 55):
+        batch = codes[i : i + 55]
+        symbols = [f"{_market_prefix(c)}{c}" for c in batch]
+        url = "https://qt.gtimg.cn/q=" + ",".join(symbols)
+        try:
+            text = _http_get(url, timeout=6.0, encoding="gbk")
+            for line in text.strip().split(";"):
+                line = line.strip()
+                if not line or '="' not in line:
+                    continue
+                m = re.search(r'v_(?:sh|sz)(\d{6})="([^"]*)"', line)
+                if not m:
+                    continue
+                code = m.group(1)
+                parts = m.group(2).split("~")
+                if len(parts) < 38:
+                    continue
+                price = _safe_float(parts[3])
+                prev_close = _safe_float(parts[4])
+                if (price is None or price <= 0) and prev_close and prev_close > 0:
+                    price = prev_close
+                change_pct = _safe_float(parts[32])
+                turnover_wan = _safe_float(parts[37])
+                result[code] = {
+                    "market_name": parts[1],
+                    "price": price,
+                    "prev_close": prev_close,
+                    "change_pct": change_pct,
+                    "turnover_wan": turnover_wan,
+                    "quote_time": parts[30] if len(parts) > 30 else "",
+                }
+        except Exception as e:
+            print(f"[warn] fetch_tencent_quotes batch failed: {e}")
     return result
 
 
 def fetch_eastmoney_fund_info(codes: list[str]) -> dict[str, dict[str, Any]]:
-    """批量从东方财富移动端接口拉取最新官方净值、净值日期"""
-    url = (
-        "https://fundmobapi.eastmoney.com/FundMNewApi/FundMNFInfo"
-        "?pageIndex=1&pageSize=100&plat=Android&appType=ttjj&product=EFund&Version=1"
-        "&Fcodes=" + ",".join(codes)
-    )
+    """分批（每批≤45只，避免接口50只上限）从东方财富移动端接口拉取最新官方净值与日期"""
     res: dict[str, dict[str, Any]] = {}
-    try:
-        text = _http_get(url, timeout=6.0, encoding="utf-8", extra_headers={"Referer": "https://fund.eastmoney.com/"})
-        obj = json.loads(text)
-        for item in obj.get("Datas") or []:
-            code = str(item.get("FCODE", ""))
-            if not code:
-                continue
-            res[code] = {
-                "nav": _safe_float(item.get("NAV")),
-                "nav_date": item.get("PDATE") or "",
-                "nav_chg": _safe_float(item.get("NAVCHGRT")),
-                "short_name": item.get("SHORTNAME") or "",
-            }
-    except Exception as e:
-        print(f"[warn] fetch_eastmoney_fund_info failed: {e}")
+    for i in range(0, len(codes), 45):
+        batch = codes[i : i + 45]
+        url = (
+            "https://fundmobapi.eastmoney.com/FundMNewApi/FundMNFInfo"
+            "?pageIndex=1&pageSize=60&plat=Android&appType=ttjj&product=EFund&Version=1"
+            "&Fcodes=" + ",".join(batch)
+        )
+        try:
+            text = _http_get(url, timeout=6.0, encoding="utf-8", extra_headers={"Referer": "https://fund.eastmoney.com/"})
+            obj = json.loads(text)
+            for item in obj.get("Datas") or []:
+                code = str(item.get("FCODE", ""))
+                if not code:
+                    continue
+                res[code] = {
+                    "nav": _safe_float(item.get("NAV")),
+                    "nav_date": item.get("PDATE") or "",
+                    "nav_chg": _safe_float(item.get("NAVCHGRT")),
+                    "short_name": item.get("SHORTNAME") or "",
+                }
+        except Exception as e:
+            print(f"[warn] fetch_eastmoney_fund_info batch failed: {e}")
     return res
 
 
@@ -886,9 +982,11 @@ class DashboardMarketEngine:
             return []
 
     def _fetch_csi_series(self, idx_code: str) -> list[tuple[str, float]]:
-        raw = self.series_cache.get(f"_raw_csi_{idx_code}") or self._fetch_csi_raw(idx_code)
+        # 仅 T-2 基金所需中证指数拉多日历史，T-1 基金直接使用东财批量实时 (prev -> last) 以保极速响应
+        need_hist = idx_code in ("H11136", "931865", "930792")
+        raw = self.series_cache.get(f"_raw_csi_{idx_code}") or (self._fetch_csi_raw(idx_code) if need_hist else [])
         pts = dict(raw)
-        is_hk = idx_code in ("930792", "H11136")
+        is_hk = idx_code in ("930792", "H11136", "H30533", "930914")
         live_dt = self.hk_trade_date if is_hk else self.cn_trade_date
         prev_dt = self.hk_prev_date if is_hk else self.cn_prev_date
         em = self.em_quotes.get(f"2.{idx_code}")
@@ -1201,6 +1299,7 @@ def compute_all_lof_data(force_refresh: bool = False) -> dict[str, Any]:
             "full_name": f["full_name"],
             "category": f["category"],
             "type": f["type"],
+            "is_sz": code.startswith("16"),
             "bench_name": f["bench_name"],
             "price": round(price, 4) if price is not None else None,
             "change_pct": round(q["change_pct"], 2) if q.get("change_pct") is not None else None,
